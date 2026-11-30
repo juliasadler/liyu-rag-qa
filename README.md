@@ -23,7 +23,21 @@ curl -X POST localhost:18080/chat -H 'Content-Type: application/json' -d '{"ques
 ```
 
 ## 评测
-20 题（15 站内 + 5 站外），跑 `python eval/run_eval.py`，指标见 eval/report.json：Recall@4、关键词通过、拒答率、平均延迟。
+20 题（15 站内 + 5 站外），跑 `python eval/run_eval.py`，指标见 eval/report.json。
+
+实测结果（2026-12-01，69 篇语料、1099 chunks，大模型 glm-5.3-flash 经自有网关）：
+
+| 指标 | 结果 |
+|---|---|
+| Recall@4 | 12/15 |
+| 关键词通过 | 10/15 |
+| 站外拒答 | 4/5 |
+| 平均延迟 | 4.06 秒（向量检索仅 0.06–0.12 秒，延迟主要在大模型生成） |
+
+失败案例：MCP 配置、SQL 注入两题未召回期望文章；开源 PR 题召回同主题另一篇（标注按 slug 严格判定）；「推荐股票」站外题因站内有量化交易文章、片段过阈值未拒答。
+
+## 嵌入模型获取
+fastembed 0.4.2 中 bge-small-zh-v1.5 的官方下载源已失效（GCS 对象 AccessDenied）。构建前手动从 Hugging Face 镜像下载 `Qdrant/bge-small-zh-v1.5` 的模型文件（model_optimized.onnx、config.json、tokenizer.json、tokenizer_config.json、special_tokens_map.json、vocab.txt、ort_config.json）到 `model-cache/fast-bge-small-zh-v1.5/`，Dockerfile 会 COPY 进镜像并在构建时验证加载。模型文件约 95MB，不进仓库（已 gitignore）。
 
 ## 安全
 密钥只走 .env（不进仓库/镜像）；演示站用独立低额度网关 key；只答知识库范围；容器不挂敏感目录。
