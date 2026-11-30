@@ -22,3 +22,10 @@
 
 ## 简历复述要点（做完后填数字）
 - 切分策略、召回策略、阈值拒答、评测四指标、容器资源上限与 Tunnel 安全边界，逐项对应 README 与 eval/report.json。
+
+## 收尾（2026-12-01 02:35）
+- 演示站上线：ai.liyu777.dpdns.org（Pages）+ api-ai.liyu666.dpdns.org（Tunnel→.68 容器 127.0.0.1:18080）。
+- 评测（glm-5.3-flash）：Recall@4 12/15、关键词 10/15、拒答 4/5、平均延迟 4.06s；失败案例见 eval/report.json 与 README。
+- 验收 15 项全过（《上线验收测试清单.md》）；用户实测发现的 CORS 漏测 pages.dev、Markdown 未渲染两问题已修复复测。
+- 安全：限流 10 次/分/IP、输入 500 字、/admin/reindex 需 token（无 token 403）、容器只读+独立网络+posts 只读挂载、演示 key 仅限两个 flash 模型、.env 600、密钥未进仓库、前端安全头已加。
+- 回滚：docker compose down 停服务；Tunnel 配置备份 config.yml.bak-20261201-rag；网关 key 备份 caller-keys.json.bak-20261201-011234-ragdemo。
