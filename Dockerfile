@@ -4,7 +4,8 @@ ARG HTTPS_PROXY
 ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 HTTP_PROXY=$HTTP_PROXY HTTPS_PROXY=$HTTPS_PROXY http_proxy=$HTTP_PROXY https_proxy=$HTTPS_PROXY
 WORKDIR /srv
 COPY requirements.txt .
-RUN pip install -r requirements.txt && python -c "from fastembed import TextEmbedding; TextEmbedding('BAAI/bge-small-zh-v1.5')"
+ARG PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+RUN pip install -i $PIP_INDEX_URL -r requirements.txt && python -c "from fastembed import TextEmbedding; TextEmbedding('BAAI/bge-small-zh-v1.5')"
 COPY app ./app
 COPY ingest.py .
 RUN useradd -m app && mkdir -p /data/chroma && chown -R app /srv /data
