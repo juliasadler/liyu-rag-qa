@@ -29,3 +29,5 @@
 - 验收 15 项全过（《上线验收测试清单.md》）；用户实测发现的 CORS 漏测 pages.dev、Markdown 未渲染两问题已修复复测。
 - 安全：限流 10 次/分/IP、输入 500 字、/admin/reindex 需 token（无 token 403）、容器只读+独立网络+posts 只读挂载、演示 key 仅限两个 flash 模型、.env 600、密钥未进仓库、前端安全头已加。
 - 回滚：docker compose down 停服务；Tunnel 配置备份 config.yml.bak-20261201-rag；网关 key 备份 caller-keys.json.bak-20261201-011234-ragdemo。
+
+- 持久化（2026-12-01 02:37）：容器 restart=unless-stopped + docker 开机自启，向量库在 volume、语料只读挂载，重启后自动恢复；cloudflared 原为手工 nohup（重启不自起），已补 systemd user 服务（~/.config/systemd/user/cloudflared.service，enable + linger=yes），下次开机自动拉起隧道。当前运行中的 cloudflared 未动，公网 health 与网关回归验证正常。
