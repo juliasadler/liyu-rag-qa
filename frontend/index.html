@@ -7,7 +7,7 @@
 <textarea id="t" maxlength="500" placeholder="输入问题（500 字内）"></textarea><br><button onclick="ask()">提问</button>
 <div id="o"></div>
 <script>
-const API="https://api-ai.liyu777.dpdns.org/chat";
+const API="https://api-ai.liyu666.dpdns.org/chat";
 function q(s){document.getElementById("t").value=s;ask()}
 async function ask(){const t=document.getElementById("t").value.trim();if(!t)return;const o=document.getElementById("o");o.innerHTML="思考中…";
 try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:t})});const d=await r.json();

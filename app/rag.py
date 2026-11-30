@@ -50,6 +50,9 @@ def build_chunks():
                 docs.append(Document(page_content=c, metadata={**meta, **d.metadata}))
     return docs
 
+from functools import lru_cache
+
+@lru_cache(maxsize=1)
 def get_embeddings():
     return FastEmbedEmbeddings(model_name=EMBED_MODEL, cache_dir=os.getenv("FASTEMBED_CACHE_PATH", "/srv/fastembed_cache"))
 
@@ -62,6 +65,7 @@ def build_index(batch=50):
         print(f"indexed {min(i + batch, len(docs))}/{len(docs)}", flush=True)
     return len(docs)
 
+@lru_cache(maxsize=1)
 def load_store():
     return Chroma(persist_directory=CHROMA_DIR, embedding_function=get_embeddings(), collection_name="posts")
 
