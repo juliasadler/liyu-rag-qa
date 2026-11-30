@@ -8,3 +8,4 @@ model-cache/
 
 cf_dns.py
 cf_domain.py
+.wrangler/
