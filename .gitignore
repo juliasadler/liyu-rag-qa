@@ -4,3 +4,4 @@ chroma/
 __pycache__/
 *.pyc
 probe_gateway.py
+model-cache/

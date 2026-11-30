@@ -8,3 +8,6 @@
 - 2026-12-01 01:11 子 agent 产出评测集 eval/questions.json（15+5，已校验）；协调者写完 app/rag.py、app/main.py、Dockerfile、compose、前端、eval/run_eval.py、README。
 - 2026-12-01 01:12 网关新增独立受限 key rag-demo（仅 qwen3.8-flash/glm-5.3-flash 两模型，备份 caller-keys.json.bak-20261201-011234-ragdemo，热加载后新 key 与 owner 均验证 200，key 只存 .68 ~/rag-demo-key.txt 0600）。
 - 2026-12-01 01:12 本地 venv 装依赖+建库进行中（tmux ragbuild）。
+- 2026-12-01 01:14 本地切分验证：1099 chunks、69 篇全覆盖（avg 309 字）；VM 下 fastembed 模型失败（GCS 不通），建库改到 .68 做。
+- 2026-12-01 01:15 代码包传 .68 ~/liyu-rag-qa，.env 已写（600，key 不出 .68）；GitHub 公开仓 juliasadler/liyu-rag-qa 已建并推送，密钥扫描干净。
+- 2026-12-01 01:18 构建改 pip 清华镜像 + 7897 代理下模型，.68 tmux ragbuild68 跑（SSH 断不中断），日志 ~/liyu-rag-qa/build.log。

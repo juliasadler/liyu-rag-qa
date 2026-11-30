@@ -51,7 +51,7 @@ def build_chunks():
     return docs
 
 def get_embeddings():
-    return FastEmbedEmbeddings(model_name=EMBED_MODEL)
+    return FastEmbedEmbeddings(model_name=EMBED_MODEL, cache_dir=os.getenv("FASTEMBED_CACHE_PATH", "/srv/fastembed_cache"))
 
 def build_index():
     docs = build_chunks()
