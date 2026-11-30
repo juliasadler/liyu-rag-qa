@@ -11,3 +11,6 @@
 - 2026-12-01 01:14 本地切分验证：1099 chunks、69 篇全覆盖（avg 309 字）；VM 下 fastembed 模型失败（GCS 不通），建库改到 .68 做。
 - 2026-12-01 01:15 代码包传 .68 ~/liyu-rag-qa，.env 已写（600，key 不出 .68）；GitHub 公开仓 juliasadler/liyu-rag-qa 已建并推送，密钥扫描干净。
 - 2026-12-01 01:18 构建改 pip 清华镜像 + 7897 代理下模型，.68 tmux ragbuild68 跑（SSH 断不中断），日志 ~/liyu-rag-qa/build.log。
+- 2026-12-01 01:29 镜像构建成功（884MB，pip 清华镜像 + 模型离线打包）；slowapi 参数名坑修复后容器健康检查通过。
+- 2026-12-01 01:35 Cloudflare Pages 项目 liyu-rag-qa 已建并部署前端，自定义域名 ai.liyu777.dpdns.org 已添加（initializing）。
+- 2026-12-01 01:36 向量建库 ingest 进行中（1099 chunks CPU 嵌入）。

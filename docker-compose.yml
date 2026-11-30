@@ -4,6 +4,9 @@ services:
     container_name: liyu-rag-qa
     restart: unless-stopped
     env_file: .env
+    environment:
+      OMP_NUM_THREADS: "2"
+      ORT_NUM_THREADS: "2"
     ports:
       - "127.0.0.1:18080:8000"
     volumes:

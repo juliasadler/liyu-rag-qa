@@ -53,9 +53,13 @@ def build_chunks():
 def get_embeddings():
     return FastEmbedEmbeddings(model_name=EMBED_MODEL, cache_dir=os.getenv("FASTEMBED_CACHE_PATH", "/srv/fastembed_cache"))
 
-def build_index():
+def build_index(batch=50):
     docs = build_chunks()
-    vs = Chroma.from_documents(docs, get_embeddings(), persist_directory=CHROMA_DIR, collection_name="posts")
+    emb = get_embeddings()
+    vs = Chroma(persist_directory=CHROMA_DIR, embedding_function=emb, collection_name="posts")
+    for i in range(0, len(docs), batch):
+        vs.add_documents(docs[i:i + batch])
+        print(f"indexed {min(i + batch, len(docs))}/{len(docs)}", flush=True)
     return len(docs)
 
 def load_store():
