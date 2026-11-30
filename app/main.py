@@ -23,7 +23,7 @@ def health():
 
 @app.post("/chat")
 @limiter.limit("10/minute")
-def chat(req: Request, body: ChatIn):
+def chat(request: Request, body: ChatIn):
     t = time.time()
     r = answer(body.question.strip())
     r["latency_s"] = round(time.time() - t, 2)
