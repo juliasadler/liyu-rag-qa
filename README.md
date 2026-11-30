@@ -41,3 +41,16 @@ fastembed 0.4.2 中 bge-small-zh-v1.5 的官方下载源已失效（GCS 对象 A
 
 ## 安全
 密钥只走 .env（不进仓库/镜像）；演示站用独立低额度网关 key；只答知识库范围；容器不挂敏感目录。
+
+## 长期维护与启动恢复
+部署形态：前端 Cloudflare Pages（静态页，平台托管）；后端 Docker 容器（宿主机），经 Cloudflare Tunnel 暴露，端口只绑 127.0.0.1。
+
+重启恢复（已配置，宿主机重启后自动恢复，无需人工介入）：
+- Docker 服务开机自启；容器 `restart: unless-stopped`，向量库在命名 volume 中，语料只读挂载，重启不丢数据
+- cloudflared 以 systemd user 服务运行（`~/.config/systemd/user/cloudflared.service`，已 enable 且开启 linger），开机自动拉起隧道；不要再手动 nohup 起第二个实例
+
+日常维护：
+- 健康检查：`curl https://<后端域名>/health`
+- 更新语料：替换 posts 目录文章后调 `POST /admin/reindex`（需 ADMIN_TOKEN），或在容器内重跑 ingest
+- 看日志：`docker logs -f liyu-rag-qa`；看资源：`docker stats liyu-rag-qa`（上限内存 1.5G、CPU 2 核）
+- 回滚：`docker compose down` 停服务；Tunnel 与网关 key 的改动均有带时间戳备份，按备份恢复即可
