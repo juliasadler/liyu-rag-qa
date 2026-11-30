@@ -8,9 +8,31 @@
 <div id="o"></div>
 <script>
 const API="https://api-ai.liyu666.dpdns.org/chat";
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function md(s){
+  const lines=esc(s).split(/\n/);let h="",inT=false;
+  const inl=t=>t.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");
+  for(const ln of lines){
+    if(/^\s*\|.*\|\s*$/.test(ln)){
+      if(/^\s*\|[\s:|-]+\|\s*$/.test(ln))continue;
+      const cells=ln.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim());
+      if(!inT){h+='<table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;margin:8px 0">';inT=true}
+      h+="<tr>"+cells.map(c=>"<td>"+inl(c)+"</td>").join("")+"</tr>";continue;
+    }
+    if(inT){h+="</table>";inT=false}
+    if(/^###\s/.test(ln))h+="<h4>"+inl(ln.replace(/^###\s/,""))+"</h4>";
+    else if(/^##\s/.test(ln))h+="<h3>"+inl(ln.replace(/^##\s/,""))+"</h3>";
+    else if(/^#\s/.test(ln))h+="<h3>"+inl(ln.replace(/^#\s/,""))+"</h3>";
+    else if(/^\s*\d+\.\s/.test(ln))h+="<p>"+inl(ln.trim())+"</p>";
+    else if(/^\s*[-*]\s/.test(ln))h+="<p>· "+inl(ln.trim().replace(/^[-*]\s/,""))+"</p>";
+    else if(ln.trim())h+="<p>"+inl(ln)+"</p>";
+  }
+  if(inT)h+="</table>";
+  return h;
+}
 function q(s){document.getElementById("t").value=s;ask()}
 async function ask(){const t=document.getElementById("t").value.trim();if(!t)return;const o=document.getElementById("o");o.innerHTML="思考中…";
 try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:t})});const d=await r.json();
-o.innerHTML="<p>"+(d.answer||d.detail||"出错了")+"</p>"+(d.sources||[]).map(s=>`<p class="src">[${s.n}] <a href="${s.url}">${s.title}</a>（相似度 ${s.score}）</p>`).join("")+`<p class="src">耗时 ${d.latency_s||"-"}s</p>`}
+o.innerHTML=md(d.answer||d.detail||"出错了")+(d.sources||[]).map(s=>`<p class="src">[${s.n}] <a href="${s.url}">${s.title}</a>（相似度 ${s.score}）</p>`).join("")+`<p class="src">耗时 ${d.latency_s||"-"}s</p>`}
 catch(e){o.innerHTML="请求失败，稍后再试。"}}
 </script></body></html>
