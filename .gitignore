@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 probe_gateway.py
 model-cache/
+
+cf_dns.py
+cf_domain.py
