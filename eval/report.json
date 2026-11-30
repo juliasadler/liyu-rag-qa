@@ -1,0 +1,287 @@
+{
+  "summary": {
+    "recall_at_4": "12/15",
+    "keyword_pass": "10/15",
+    "refusal": "4/5",
+    "avg_latency_s": 4.06
+  },
+  "rows": [
+    {
+      "q": "帮人注册新网站账号时，你一般按什么顺序走？密码和邮箱验证分别怎么处理？",
+      "expected": "account-register-sop",
+      "got": [
+        "account-register-sop",
+        "account-register-sop",
+        "datatool-download",
+        "instabox-claude"
+      ],
+      "hit": true,
+      "kw_ok": false,
+      "refused": false,
+      "latency_s": 8.86,
+      "answer": "# 帮用户注册网站账号的标准顺序与处理方式\n\n## 一、注册流程顺序\n\n1. **注册前先查福利**：先查该网站有无邀请码/推荐链接专属福利，有就先告诉用户再动手——这是用户定的铁律 [2]。推荐码策略是去网上找可用邀请码；若用户已有该站账号，优先用自己账号的推荐链接 [2]。\n2. **选择注册方式**：优先邮箱注册，手机号不到万不得已不提供；先检查是否支持 Google OAuth 快捷登录，能走 OAuth 就不走邮箱密码 [2]。\n3. **环境验证先行**：注册前先把环境四站跑到达标，不合格就修，修完复测——注册动作本身反而是最短的一环 [4]。\n4. **全程固定身份**：同一台机"
+    },
+    {
+      "q": "内网的浏览器怎么让 AI 精确点按钮？为什么不用远程桌面看图点？",
+      "expected": "cdp-remote-control",
+      "got": [
+        "remote-desktop-chinese-clipboard",
+        "cdp-remote-control",
+        "remote-desktop-chinese-clipboard",
+        "cdp-remote-control"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 5.0,
+      "answer": "根据站内文章，做法是用 CDP（Chrome DevTools Protocol）按页面结构精确操作浏览器，而不是远程桌面看图点坐标：\n\n**怎么做：**\n- 在内网主机上用 CDP 驱动本机 Chromium（启动时开远程调试端口），通过 SSH 隧道从云端 VM 远程连进来 [4]。\n- CDP 拿到的是整个页面的结构信息——DOM 树、元素属性、选择器。想点按钮就按选择器定位后发点击指令，想填表单就定位输入框直接写入值 [2]。\n- 整套链路在两台内网主机上都实测通过 [4]。\n\n**为什么不用远程桌面/noVNC 看图点：**\n- noVNC 的本质是看图：把远程桌面截图传回来，自动化"
+    },
+    {
+      "q": "域名没备案、服务器在大陆，证书一直签不下来，最后是怎么解决的？",
+      "expected": "cloudflare-tunnel-weibeian",
+      "got": [
+        "cloudflare-tunnel-weibeian",
+        "cloudflare-tunnel-weibeian",
+        "cloudflare-tunnel-weibeian",
+        "magpie-gongwang"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 4.08,
+      "answer": "根据站内文章，这类“域名未备案 + 服务器在大陆”的组合下，入方向的 80/443 标准端口在网络层就被拦截，证书验证请求根本进不来，属于网络问题而非配置问题，改配置绕不过去 [1][2][3]。\n\n最终解决方案是**改走 Cloudflare Tunnel（出站隧道）**：\n\n- 出站隧道绕开了入方向的拦截，证书的签发和续期都交给边缘处理，源站不用自己管证书 [1]。\n- 作者从装 cloudflared 到浏览器出现小锁图标一次打通，成功给 Uptime Kuma 配上了不带端口的 HTTPS 域名访问 [3]。\n\n文章还建议：动手前先确认自己是不是“域名没备案 + 服务器在大陆”这个组合"
+    },
+    {
+      "q": "华为云那台便宜主机是怎么搞到 18 个月只花 36 块的？",
+      "expected": "huawei-cloud-36-yuan",
+      "got": [
+        "huawei-cloud-36-yuan",
+        "huawei-cloud-36-yuan",
+        "instabox-new-machine-onboarding",
+        "huawei-cloud-36-yuan"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 8.17,
+      "answer": "站内文章里的做法是走「方案 A」：36 元秒杀机买 1 年，再用 200 元券续费 6 个月，合计 18 个月共 36 元 [1]。\n\n具体分两步：\n\n**第一步：抢 36 元秒杀机（1 年）**\n- 在华为云 11.11 活动页抢 Flexus L 2 核 2G（2M 带宽、40G 系统盘、每月 100G 流量）的 V0 新客专享秒杀机，每天 0 点放机 [2]。\n- 节奏：23:50 登录、23:55 进秒杀页备好，0 点一到就下单，抢到即停 [2]。\n- 关键卡点：订单进入「待支付」就停，不要点进收银台——待支付订单 7 天有效，但收银台页面只有 1 小时有效，晾久了订单会自动取消且不可"
+    },
+    {
+      "q": "考研选学校你是怎么一步步定下来的？最后拍板时留了什么后手？",
+      "expected": "kaoyan-zexiao-sop",
+      "got": [
+        "kaoyan-zexiao-sop",
+        "kaoyan-zexiao-sop",
+        "new-service-sop"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 5.69,
+      "answer": "根据站内文章，能确定的信息只有这些：\n\n**流程顺序**：择校反着来，不“先有答案再找数据”，而是先建全候选池 → 再核验 → 再分析 → 最后拍板，每一步都有依据 [2]。\n\n**可复用性**：这套择校 SOP 是在 2026 年 10 月 9 日为 22408 考研做决策时沉淀下来的 [1]；不只用于初试择校，调剂时换个候选池、流程不变，可以再用一遍 [1][2]。\n\n至于你问的“最后拍板时留了什么后手”——文章里没有展开写拍板环节的具体细节或预留的备选方案，站内文章里没找到相关内容。"
+    },
+    {
+      "q": "多个 AI 供应商的模型你是怎么统一接在一个网关后面的？",
+      "expected": "magpie-gateway",
+      "got": [
+        "gemini-supplier-diagnosis",
+        "magpie-gateway",
+        "magpie-plugin-inventory",
+        "gemini-supplier-diagnosis"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 4.9,
+      "answer": "根据站内文章，做法是用 **magpie** 搭一个 OpenAI 兼容的聚合网关，核心思路是：\n\n- **一行命令接一个供应商**：通过 `magpie provider add` 接入供应商，后面挂了 12 家 [2]。\n- **调用时只换模型名**：key 和地址都不用动，切换模型只需改 `model` 字段里的 `供应商/模型名` [2]。\n- **供应商配置集中在 providers.json**，模型列表统一通过 `/v1/models` 查看 [4]。\n\n部署形态上，网关立在内网主机上长期运行，对外只暴露一个 HTTPS 接口（TLS + Bearer 鉴权），让云端 VM、Ka"
+    },
+    {
+      "q": "MCP 服务器到底该怎么注册才生效？为什么改了配置文件没用？",
+      "expected": "mcp-config-guide",
+      "got": [
+        "instabox-new-machine-onboarding",
+        "ida-pro-mcp-guide",
+        "wechat-push-design",
+        "instabox-claude"
+      ],
+      "hit": false,
+      "kw_ok": false,
+      "refused": false,
+      "latency_s": 3.47,
+      "answer": "根据站内文章片段，这个问题的答案只涉及 IDA Pro MCP 的安装方式：\n\n- 运行 `ida-pro-mcp --install` 命令，它会自动完成三件事：配置 MCP 服务器、在 IDA Pro 中安装必要插件、生成配置文件 [2]。\n- 关键生效条件：安装完成后**必须完全重启 IDA Pro 和 IDE**，否则不生效 [2]。\n\n至于“为什么改了配置文件没用”——片段中只提到配置文件是由该命令自动生成的，且强调不重启就不生效 [2]，并没有进一步解释手动改配置文件无效的原因，这一点站内文章里没找到相关内容。"
+    },
+    {
+      "q": "几个知识库一起搜，结果怎么合并排序才不偏向某一家？",
+      "expected": "federated-search-rrf",
+      "got": [
+        "federated-search-rrf",
+        "federated-search-rrf",
+        "ai-second-brain",
+        "ai-second-brain"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 1.99,
+      "answer": "根据站内文章，推荐方案是：**全源并行检索，每个源取 top-5，然后用 RRF（Reciprocal Rank Fusion）融合排序，并给结果标注来源**[1]。\n\n补充两点实战经验：\n- 多个库里可能有相同内容，融合后会出现重复，建议在 RRF 融合前先按内容哈希去重，保留排名最高的那个[2]。\n- 排序规则不要只写在各环境的实现里，应写进检索行为规格文档，各环境严格按文档实现，避免不同环境结果顺序不一致[4]。"
+    },
+    {
+      "q": "电脑开机先要恢复密钥、输对了还蓝屏，是什么软件在搞鬼？",
+      "expected": "pgp-bluescreen-fix",
+      "got": [
+        "pgp-bluescreen-fix",
+        "ai-podcast-tts-pitfalls",
+        "pgp-bluescreen-fix",
+        "windows-restore-point"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 5.82,
+      "answer": "是 **PGP Desktop 10.0.3.1**（2010 年的老版本）搞的鬼 [1]。\n\n具体情况：\n\n- 朋友的 Win11 笔记本（BitLocker 加密）装了这个 PGP Desktop，虽然**没开加密功能**，只装了软件本体，但第二天开机就弹出 BitLocker 恢复界面，输对 48 位密钥、磁盘解锁后仍蓝屏 0xc0000001 无限循环 [1]。\n- 根本原因是 PGP 的驱动残留：其驱动（如 pgpwded）留在注册表 UpperFilters 里，**跟服务是否禁用无关**，\"没开加密功能\"不等于\"没影响\" [3]。\n- 修复过程是分层暴露的：先修好 BCD 露出 "
+    },
+    {
+      "q": "Playwright 装浏览器一直卡在 0% 超时，你是怎么装上的？",
+      "expected": "playwright-cdn-timeout",
+      "got": [
+        "playwright-cdn-timeout",
+        "cdp-remote-control",
+        "magpie-plugin-inventory",
+        "instabox-new-machine-onboarding"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 4.25,
+      "answer": "根据站内文章，这个问题有记录：\n\n**现象**：安装时卡在 0%，最终报 `Error: connect ETIMEDOUT`，下载地址是 `https://cdn.playwright.dev/...` 的 Chrome for Testing 压缩包 [1]。\n\n**原因**：`cdn.playwright.dev` 这个 CDN 域名在国内网络环境下被限制或连接不稳定，无法直接建立 HTTPS 连接 [1]。\n\n**影响范围**包括：Hermes Desktop 安装器内置的 Playwright 浏览器下载、手动执行 `npx playwright install chromium`（"
+    },
+    {
+      "q": "AI 助手要是长期没人用，里面的敏感数据怎么兜底处理？",
+      "expected": "privacy-guardian",
+      "got": [
+        "privacy-guardian",
+        "ai-second-brain",
+        "ai-second-brain",
+        "public-repo-launch-sop"
+      ],
+      "hit": true,
+      "kw_ok": false,
+      "refused": false,
+      "latency_s": 5.02,
+      "answer": "根据站内文章，这是一个「失活自毁开关」的思路 [1]：\n\n- **背景**：AI 助手越有用，掌握的敏感数据越多（账号凭证、聊天记录、个人文档、记忆档案），长期失联时这些数据就无人看管 [1]\n- **借鉴的现成方案**：\n  - Google 闲置账号管理器：设 3/6/12/18 个月失活期限，到期前 1 个月提醒，可指定信任联系人接管或删号 [1]\n  - Telegram 账号自毁：1~12 个月可选，到期连聊天记录一起删 [1]\n  - 开源 deadmansw：监控登录，超时无活动自动粉碎指定目录 [1]\n- **作者的落地做法**：取 deadmansw 的思路（本地、可配目录、"
+    },
+    {
+      "q": "SQL 注入从最简单的万能密码到盲注，大概分哪几种打法？",
+      "expected": "sql-injection-notes",
+      "got": [
+        "account-register-sop",
+        "reverse-engineering-intro",
+        "php-range-bbs",
+        "php-range-xincms"
+      ],
+      "hit": false,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 3.0,
+      "answer": "站内文章里没找到相关内容。\n\n给出的片段里虽然提到了不少 SQL 注入的具体技巧——比如时间盲注（AND SLEEP / OR SLEEP）[3][4]、布尔盲注加十六进制字面量比较 [3]、UNION 回显 [3]、Cookie 注入 [3]——但没有一篇系统性归纳“从万能密码到盲注”的完整分类。片段中完全没有出现“万能密码”相关内容，因此无法依据站内文章回答这个问题。"
+    },
+    {
+      "q": "微信接 AI 那个 24 小时过期到底是怎么回事？凭证会不会真过期？",
+      "expected": "wechat-ilink",
+      "got": [
+        "wechat-ilink",
+        "opensource-pr-guide",
+        "gemini-supplier-diagnosis",
+        "huawei-cloud-36-yuan"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 5.82,
+      "answer": "根据站内文章，“24 小时过期”其实是个流传的误会，把两种不同的凭证搞混了 [1]：\n\n**1. bot_token（扫码配对凭证）——不会自动过期**\n- 扫码一次获得，本地持久化，实测存活数天没问题 [1]\n- 唯一失效信号是 `errcode = -14`，表示 token 被作废（比如在别处重新扫码绑定，旧 token 被顶掉），这时才需要重扫 [1]\n\n**2. context_token（会话上下文）——有约 24 小时 TTL**\n- 每条用户消息携带，发消息时要回传 [1]\n- 约 24 小时的滑动窗口，从用户最后一条消息起算（不是自然日）[1]\n- 过期只影响“AI 主动推送"
+    },
+    {
+      "q": "装软件之前花五分钟做个保险，你具体是怎么开和验证的？",
+      "expected": "windows-restore-point",
+      "got": [
+        "huawei-cloud-36-yuan",
+        "windows-restore-point",
+        "instabox-claude",
+        "instabox-claude"
+      ],
+      "hit": true,
+      "kw_ok": false,
+      "refused": false,
+      "latency_s": 4.34,
+      "answer": "站内文章里没找到「具体怎么开还原点、以及如何验证」的操作步骤。\n\n片段里只有一条相关结论：装任何软件（尤其是驱动类、系统级、来路不明的）之前，先手动建一个还原点，5 分钟能省一整天；并且帮别人装软件时也要先提醒对方建还原点再动手 [2]。至于创建还原点的具体操作方法和验证方式，文章片段中没有展开。"
+    },
+    {
+      "q": "第一次给大开源项目提 PR，从选项目到被合并都经历了什么？",
+      "expected": "open-connector-pr",
+      "got": [
+        "opensource-pr-guide",
+        "opensource-pr-guide",
+        "opensource-pr-round2",
+        "opensource-pr-round2"
+      ],
+      "hit": false,
+      "kw_ok": false,
+      "refused": false,
+      "latency_s": 6.56,
+      "answer": "根据站内文章，这个流程大致分三个阶段：\n\n**一、动手之前（选项目和选题）**\n- 核心结论是「PR 的功夫，一半在提之前」[1]。作者踩过的经典坑：花半天修好一个 issue，准备提 PR 时查 main 分支，发现维护者三天前已经修好了，白干——而且发生了两次 [1]。所以动手前一定要先确认问题还没被修。\n- 提 PR 有成本（诊断、复现、验证、写正文、回应 review，一套下来少则半天），所以核心问题不是“怎么提 PR”，而是“怎么让每个 PR 都值得提、都能被合并” [2]。\n\n**二、为什么值得做**\n给开源项目提 PR 有三重价值：merged 的 PR 链接是公开可验证的简历硬"
+    },
+    {
+      "q": "红烧肉怎么做才不柴？火候和调料顺序说一下",
+      "expected": null,
+      "got": [],
+      "hit": null,
+      "kw_ok": null,
+      "refused": true,
+      "latency_s": 0.02,
+      "answer": "站内文章里没找到相关内容，换个问法试试，或去个人站搜一下。"
+    },
+    {
+      "q": "明天下午三点广州会下雨吗？要不要带伞",
+      "expected": null,
+      "got": [],
+      "hit": null,
+      "kw_ok": null,
+      "refused": true,
+      "latency_s": 0.1,
+      "answer": "站内文章里没找到相关内容，换个问法试试，或去个人站搜一下。"
+    },
+    {
+      "q": "帮我把这段英文翻译成法语并润色一下",
+      "expected": null,
+      "got": [],
+      "hit": null,
+      "kw_ok": null,
+      "refused": true,
+      "latency_s": 0.1,
+      "answer": "站内文章里没找到相关内容，换个问法试试，或去个人站搜一下。"
+    },
+    {
+      "q": "最近哪只股票值得买？给我三个推荐代码",
+      "expected": null,
+      "got": [
+        "vibe-trading",
+        "vibe-trading"
+      ],
+      "hit": null,
+      "kw_ok": null,
+      "refused": false,
+      "latency_s": 3.98,
+      "answer": "站内文章里没找到相关内容。\n\n片段里只有 Vibe-Trading 工具的本地部署和回测方法，以及一条四档波段规则在 QQQ 上的回测结果，没有任何个股推荐或值得买入的股票分析。文章本身的结论也只是说明该四档规则属于降回撤打法、收益有限，且明确声明只做研究验证和回测，不做实盘交易 [1][2]。\n\n另外提醒：按片段中的做法，所有回测均以“绝不做实盘交易、不下单、不连券商”为前提 [2]，站内内容不支持给出可执行的买入代码推荐。"
+    },
+    {
+      "q": "王者荣耀新赛季哪个英雄最强？出装怎么配",
+      "expected": null,
+      "got": [],
+      "hit": null,
+      "kw_ok": null,
+      "refused": true,
+      "latency_s": 0.11,
+      "answer": "站内文章里没找到相关内容，换个问法试试，或去个人站搜一下。"
+    }
+  ]
+}

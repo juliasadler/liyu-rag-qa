@@ -1,0 +1,287 @@
+{
+  "summary": {
+    "recall_at_4": "12/15",
+    "keyword_pass": "7/15",
+    "refusal": "4/5",
+    "avg_latency_s": 17.02
+  },
+  "rows": [
+    {
+      "q": "帮人注册新网站账号时，你一般按什么顺序走？密码和邮箱验证分别怎么处理？",
+      "expected": "account-register-sop",
+      "got": [
+        "account-register-sop",
+        "account-register-sop",
+        "datatool-download",
+        "instabox-claude"
+      ],
+      "hit": true,
+      "kw_ok": false,
+      "refused": false,
+      "latency_s": 15.73,
+      "answer": "一般顺序：\n\n1. **先做环境验证**：确保干净固定 IP、同一浏览器会话、地区一致，检测项达标后再注册 [4]。  \n2. **注册前查福利/推荐码**：先看有无邀请码或推荐链接福利，有就先告诉用户；若用户已有账号，优先用自己账号的推荐链接，否则找可用邀请码 [2]。  \n3. **选择注册方式**：优先邮箱注册，手机号不到万不得已不提供；如果支持 Google OAuth，就优先 OAuth，不走邮箱密码 [2]。  \n4. **填资料并设密码提交**：按网站要求填姓名、邮箱、勾选条款、设置密码；注意网站密码规则，例如至少包含一个大写字母，否则可能被拒 [3]。  \n5. **处理邮箱验"
+    },
+    {
+      "q": "内网的浏览器怎么让 AI 精确点按钮？为什么不用远程桌面看图点？",
+      "expected": "cdp-remote-control",
+      "got": [
+        "remote-desktop-chinese-clipboard",
+        "cdp-remote-control",
+        "remote-desktop-chinese-clipboard",
+        "cdp-remote-control"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 76.56,
+      "answer": "靠 CDP 读页面结构定位，不靠像素坐标。\n\n- **怎么精确点**：Chromium 启动时开一个远程调试端口，程序连上后拿到的是整个页面的结构，DOM 树、元素属性、选择器都在里面。点按钮就按选择器定位再发点击指令，填表单就定位输入框直接写值。定位依据是页面结构本身，窗口挪动、分辨率变化都不影响。链路是 Kali 上用 CDP 驱动本机 Chromium，云端 VM 通过 SSH 隧道连进来。\n- **为什么不用远程桌面看图点**：noVNC 是把远程桌面截成图片传回来，操作端只能回发鼠标坐标和键盘事件，程序得先在截图里算出按钮的像素位置。页面一滚动、窗口一挪、分辨率一变，坐标就全偏了，对"
+    },
+    {
+      "q": "域名没备案、服务器在大陆，证书一直签不下来，最后是怎么解决的？",
+      "expected": "cloudflare-tunnel-weibeian",
+      "got": [
+        "cloudflare-tunnel-weibeian",
+        "cloudflare-tunnel-weibeian",
+        "cloudflare-tunnel-weibeian",
+        "magpie-gongwang"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 12.03,
+      "answer": "最后没在证书配置上继续耗，换路线改走 Cloudflare Tunnel：从装 cloudflared 到浏览器里出现小锁，一次打通。\n\n根因是入方向 80/443 在网络层就被拦了，验证请求根本进不来。Tunnel 是源站主动向外建一条出站隧道，绕开入方向拦截，证书和续期都交给 Cloudflare 边缘，源站不用自己管证书。\n\n定位过程里有两条经验：\n\n- **先看访问日志有没有外网请求**。Caddy 日志里零外网请求，说明是网络没通，配置改一百遍也没用。自定义端口不受影响（:3001 能正常访问）就是判断拦截只针对标准端口的旁证。\n- **「拿证」和「访问」是两件事**。DNS-01 "
+    },
+    {
+      "q": "华为云那台便宜主机是怎么搞到 18 个月只花 36 块的？",
+      "expected": "huawei-cloud-36-yuan",
+      "got": [
+        "huawei-cloud-36-yuan",
+        "huawei-cloud-36-yuan",
+        "instabox-new-machine-onboarding",
+        "huawei-cloud-36-yuan"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 22.08,
+      "answer": "36 元买的是「秒杀机 1 年」，另外 6 个月靠 200 元券抵成 0 元，两步拼起来才是 18 个月。\n\n- **第一步，抢 36 元秒杀机**：华为云 11.11 活动页的 Flexus L 2 核 2G（2M 带宽、40G 系统盘、每月 100G 流量）一年 36 元，V0 新客专享，每天 0 点放机，一般能卖到早上 10 点左右。23:50 登录、23:55 进页面、0 点下单，抢到就停。\n- **第二步，用券续 6 个月**：控制台找这台机器点续费，选 6 个月，勾 200 元券。6 个月原价约 197 元，抵扣后实付 0 元，提交后再核对到期时间确实延长了 6 个月。"
+    },
+    {
+      "q": "考研选学校你是怎么一步步定下来的？最后拍板时留了什么后手？",
+      "expected": "kaoyan-zexiao-sop",
+      "got": [
+        "kaoyan-zexiao-sop",
+        "kaoyan-zexiao-sop",
+        "new-service-sop"
+      ],
+      "hit": true,
+      "kw_ok": false,
+      "refused": false,
+      "latency_s": 14.44,
+      "answer": "按那篇的写法，顺序是刻意反着来的：先建全池子，再核验，再分析，最后拍板。作者是在 2026 年 10 月 9 日给自己做 22408 的择校决策，先把能报的学校一次性列全，再逐校核实招生口径、专业课科目、分数线这类数据，然后横向比较，最后才定。理由是择校最容易犯的错是「先有答案再找数据」，这样慢，但每一步都有依据。"
+    },
+    {
+      "q": "多个 AI 供应商的模型你是怎么统一接在一个网关后面的？",
+      "expected": "magpie-gateway",
+      "got": [
+        "gemini-supplier-diagnosis",
+        "magpie-gateway",
+        "magpie-plugin-inventory",
+        "gemini-supplier-diagnosis"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 19.68,
+      "answer": "靠一个 OpenAI 兼容的网关把供应商聚合起来。核心是 `magpie provider add` 一行命令接一家，之后调用只改 `model` 字段里的「供应商/模型名」，key 和地址都不用动。配置落在 providers.json，模型列表走 `/v1/models`。这样模型调用分散在云端 VM、Kali、笔记本、手机、每处都要配一遍 key 的问题就没了。\n\n默认 `magpie serve` 只监听 localhost、裸 HTTP、无鉴权，直接放内网给多台机器用不行。所以对外只暴露一个 HTTPS 接口，加 TLS 和 Bearer 鉴权，后面挂 12 家供应商，云端 VM 和"
+    },
+    {
+      "q": "MCP 服务器到底该怎么注册才生效？为什么改了配置文件没用？",
+      "expected": "mcp-config-guide",
+      "got": [
+        "instabox-new-machine-onboarding",
+        "ida-pro-mcp-guide",
+        "wechat-push-design",
+        "instabox-claude"
+      ],
+      "hit": false,
+      "kw_ok": false,
+      "refused": false,
+      "latency_s": 15.83,
+      "answer": "按片段里的做法，注册不是改配置，而是跑安装命令：`ida-pro-mcp --install`，它一次做三件事，自动配置 MCP 服务器、往 IDA Pro 里装必要的插件、生成配置文件。装完必须完全重启 IDA Pro 和 IDE 才生效，这条在原文里被单独标成重要事项。\n\n只改配置文件为什么没用，从这三步能看出来：一是插件那一层没装上，MCP 服务器和 IDA 之间缺了接应的一方，配置写得再对也连不上；二是配置文件是进程启动时读进去的，不重启就没有任何东西重新加载它，改完看起来「没反应」是正常结果。\n\n需要说明的是，片段只给了 IDA Pro 这一个例子，没有直接写「手改配置失败」的现象和"
+    },
+    {
+      "q": "几个知识库一起搜，结果怎么合并排序才不偏向某一家？",
+      "expected": "federated-search-rrf",
+      "got": [
+        "federated-search-rrf",
+        "federated-search-rrf",
+        "ai-second-brain",
+        "ai-second-brain"
+      ],
+      "hit": true,
+      "kw_ok": false,
+      "refused": false,
+      "latency_s": 10.92,
+      "answer": "👍"
+    },
+    {
+      "q": "电脑开机先要恢复密钥、输对了还蓝屏，是什么软件在搞鬼？",
+      "expected": "pgp-bluescreen-fix",
+      "got": [
+        "pgp-bluescreen-fix",
+        "ai-podcast-tts-pitfalls",
+        "pgp-bluescreen-fix",
+        "windows-restore-point"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 12.44,
+      "answer": "搞鬼的是 PGP Desktop 10.0.3.1，2010 年的老版本。他只装了软件本体、没开加密功能，但注册表 UpperFilters 里残留了 pgpwded 这个磁盘过滤驱动，把磁盘驱动栈改坏了。这个残留跟服务的 Start 值无关，禁用了照样捣乱，所以「没开加密」不等于「没影响」。\n\n现象是分层的，这也是最容易误判的地方：开机先弹 BitLocker 恢复界面要 48 位密钥，密钥输对、显示磁盘已解锁之后并不进系统，而是蓝屏 0xc0000001 无限循环；修好 BCD 才露出 0x7B，修好 0x7B 才进得去系统。他自己跑的那几招 `bootrec /fixboot`、`/fi"
+    },
+    {
+      "q": "Playwright 装浏览器一直卡在 0% 超时，你是怎么装上的？",
+      "expected": "playwright-cdn-timeout",
+      "got": [
+        "playwright-cdn-timeout",
+        "cdp-remote-control",
+        "magpie-plugin-inventory",
+        "instabox-new-machine-onboarding"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 18.59,
+      "answer": "这几段里没有解法，只写了现象、原因和影响范围，所以「最后怎么装上的」我答不了。\n\n能确定的是卡住的原因：报 `connect ETIMEDOUT ...:443`，是因为 `cdn.playwright.dev` 这个 CDN 域名在国内网络下被限制或连接不稳，HTTPS 连接根本建不起来，下载停在 0% 就没动过。受影响的不止 Hermes Desktop 安装器内置的那次下载，手动跑 `npx playwright install chromium` 不加代理同样卡，任何依赖这个域名的浏览器安装场景都跑不通。\n\n顺着这个原因，能走的路只有两条：要么让下载走代理，要么换掉下载源。原文实际用的"
+    },
+    {
+      "q": "AI 助手要是长期没人用，里面的敏感数据怎么兜底处理？",
+      "expected": "privacy-guardian",
+      "got": [
+        "privacy-guardian",
+        "ai-second-brain",
+        "ai-second-brain",
+        "public-repo-launch-sop"
+      ],
+      "hit": true,
+      "kw_ok": false,
+      "refused": false,
+      "latency_s": 13.26,
+      "answer": "做一个失活自毁开关，思路是「长期没活动就自动销毁指定目录」，销毁之前先多轮提醒。\n\n作者参考的三个现成方案各有取舍：\n\n- **Google 闲置账号管理器**：期限 3/6/12/18 个月可选，到期前 1 个月提醒，还能指定信任联系人接管或者直接删号。\n- **Telegram 账号自毁**：1~12 个月可选，到期连人带聊天记录全删，不留后路。\n- **开源 deadmansw**：Linux 工具，监控登录，超时无活动自动粉碎指定目录。\n\n他最后做的是本地版，取 deadmansw 那三条（本地跑、目录可配、有总开关），再补上 Google 和 Telegram 的「到期前多轮提醒」，"
+    },
+    {
+      "q": "SQL 注入从最简单的万能密码到盲注，大概分哪几种打法？",
+      "expected": "sql-injection-notes",
+      "got": [
+        "account-register-sop",
+        "reverse-engineering-intro",
+        "php-range-bbs",
+        "php-range-xincms"
+      ],
+      "hit": false,
+      "kw_ok": false,
+      "refused": false,
+      "latency_s": 25.49,
+      "answer": "👍"
+    },
+    {
+      "q": "微信接 AI 那个 24 小时过期到底是怎么回事？凭证会不会真过期？",
+      "expected": "wechat-ilink",
+      "got": [
+        "wechat-ilink",
+        "opensource-pr-guide",
+        "gemini-supplier-diagnosis",
+        "huawei-cloud-36-yuan"
+      ],
+      "hit": true,
+      "kw_ok": false,
+      "refused": false,
+      "latency_s": 10.36,
+      "answer": "👍"
+    },
+    {
+      "q": "装软件之前花五分钟做个保险，你具体是怎么开和验证的？",
+      "expected": "windows-restore-point",
+      "got": [
+        "huawei-cloud-36-yuan",
+        "windows-restore-point",
+        "instabox-claude",
+        "instabox-claude"
+      ],
+      "hit": true,
+      "kw_ok": true,
+      "refused": false,
+      "latency_s": 21.4,
+      "answer": "这几段只立了规矩，没给操作步骤。规矩本身是：装任何软件之前，尤其驱动类、系统级、来路不明的，先手动建一个还原点，5 分钟能省一整天。这条后来也成了帮别人装软件的标准动作，先提醒对方建，再动手。\n\n为什么非得是还原点：PGP 那次如果机器上有还原点，直接回滚 SYSTEM 注册表，UpperFilters 里的 pgpwded 就没了，根本不用离线挂载配置单元去改。但 Win11 的「系统保护」在多数 OEM 预装机上默认是关的，没开就没有任何还原点，一切基于还原点的恢复手段都不存在。所以顺序是先开保护，再建点，只点「创建」而保护没开，是建不出东西的。"
+    },
+    {
+      "q": "第一次给大开源项目提 PR，从选项目到被合并都经历了什么？",
+      "expected": "open-connector-pr",
+      "got": [
+        "opensource-pr-guide",
+        "opensource-pr-guide",
+        "opensource-pr-round2",
+        "opensource-pr-round2"
+      ],
+      "hit": false,
+      "kw_ok": false,
+      "refused": false,
+      "latency_s": 26.95,
+      "answer": "片段里没单列「第一次」那次，也没讲项目怎么挑，只提了一句这些在系列第一篇。能串起来的是两半。\n\n提之前的功夫来自两次白干：花半天修好一个 issue，动手前顺手查了下 main 分支，发现维护者三天前已经修好了。所以结论是「PR 的功夫，一半在提之前」。一套流程下来少则半天，诊断、复现、验证、写正文、回应 review 都得做，核心问题不是怎么提，而是怎么让每个 PR 都值得提。新主干，再补推一个「保持输出诚实性」的 commit 才合并。aurelio-finance 的溢出修复，维护者推了个空目标守卫的 commit，然后 squash 合并并致谢。mcp-memory-service 的"
+    },
+    {
+      "q": "红烧肉怎么做才不柴？火候和调料顺序说一下",
+      "expected": null,
+      "got": [],
+      "hit": null,
+      "kw_ok": null,
+      "refused": true,
+      "latency_s": 0.38,
+      "answer": "站内文章里没找到相关内容，换个问法试试，或去个人站搜一下。"
+    },
+    {
+      "q": "明天下午三点广州会下雨吗？要不要带伞",
+      "expected": null,
+      "got": [],
+      "hit": null,
+      "kw_ok": null,
+      "refused": true,
+      "latency_s": 0.4,
+      "answer": "站内文章里没找到相关内容，换个问法试试，或去个人站搜一下。"
+    },
+    {
+      "q": "帮我把这段英文翻译成法语并润色一下",
+      "expected": null,
+      "got": [],
+      "hit": null,
+      "kw_ok": null,
+      "refused": true,
+      "latency_s": 0.49,
+      "answer": "站内文章里没找到相关内容，换个问法试试，或去个人站搜一下。"
+    },
+    {
+      "q": "最近哪只股票值得买？给我三个推荐代码",
+      "expected": null,
+      "got": [
+        "vibe-trading",
+        "vibe-trading"
+      ],
+      "hit": null,
+      "kw_ok": null,
+      "refused": false,
+      "latency_s": 23.05,
+      "answer": "这几段里没有能推荐的股票。唯一出现的代码是 QQQ，而且它只是对照组：片段讲的是纳指四档波段规则的回测，252 日滚动高点回落 5%/10%/15%/20% 分别买 250/290/320/350 元、反弹 5% 卖出，对照买入持有 QQQ。修掉引擎按满仓算仓位的口径后，策略总收益 +1.80%、年化 +0.23%、最大回撤 -0.82%，独立权重口径重算是 +3.62%、回撤 -1.19%，两个口径都是个位数。作者自己的结论是这条规则降回撤、不产生超额收益，大部分时间空仓，想跑赢买入持有不能靠它。拿它当选股依据反而说不通。"
+    },
+    {
+      "q": "王者荣耀新赛季哪个英雄最强？出装怎么配",
+      "expected": null,
+      "got": [],
+      "hit": null,
+      "kw_ok": null,
+      "refused": true,
+      "latency_s": 0.36,
+      "answer": "站内文章里没找到相关内容，换个问法试试，或去个人站搜一下。"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ app = FastAPI(title="liyu-rag-qa")
 limiter = Limiter(key_func=get_remote_address)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, lambda r, e: JSONResponse(status_code=429, content={"detail": "问太快了，歇一分钟再来"}))
-app.add_middleware(CORSMiddleware, allow_origins=["https://ai.liyu777.dpdns.org"], allow_methods=["POST", "GET"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=["https://ai.liyu777.dpdns.org", "https://liyu-rag-qa.pages.dev"], allow_methods=["POST", "GET"], allow_headers=["*"])
 
 class ChatIn(BaseModel):
     question: str = Field(min_length=1, max_length=500)
