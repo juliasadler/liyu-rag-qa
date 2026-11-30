@@ -1,0 +1,162 @@
+[
+  {
+    "question": "帮人注册新网站账号时，你一般按什么顺序走？密码和邮箱验证分别怎么处理？",
+    "expected_slug": "account-register-sop.md",
+    "keywords": [
+      "安全表单",
+      "邮箱验证",
+      "API Key"
+    ]
+  },
+  {
+    "question": "内网的浏览器怎么让 AI 精确点按钮？为什么不用远程桌面看图点？",
+    "expected_slug": "cdp-remote-control.md",
+    "keywords": [
+      "CDP",
+      "noVNC",
+      "坐标"
+    ]
+  },
+  {
+    "question": "域名没备案、服务器在大陆，证书一直签不下来，最后是怎么解决的？",
+    "expected_slug": "cloudflare-tunnel-weibeian.md",
+    "keywords": [
+      "Caddy",
+      "Cloudflare Tunnel",
+      "证书"
+    ]
+  },
+  {
+    "question": "华为云那台便宜主机是怎么搞到 18 个月只花 36 块的？",
+    "expected_slug": "huawei-cloud-36-yuan.md",
+    "keywords": [
+      "200 元券",
+      "Flexus L",
+      "续费"
+    ]
+  },
+  {
+    "question": "考研选学校你是怎么一步步定下来的？最后拍板时留了什么后手？",
+    "expected_slug": "kaoyan-zexiao-sop.md",
+    "keywords": [
+      "候选池",
+      "官方核验",
+      "备选"
+    ]
+  },
+  {
+    "question": "多个 AI 供应商的模型你是怎么统一接在一个网关后面的？",
+    "expected_slug": "magpie-gateway.md",
+    "keywords": [
+      "magpie",
+      "多供应商",
+      "聚合"
+    ]
+  },
+  {
+    "question": "MCP 服务器到底该怎么注册才生效？为什么改了配置文件没用？",
+    "expected_slug": "mcp-config-guide.md",
+    "keywords": [
+      "claude mcp add",
+      ".mcp.json",
+      "scope user"
+    ]
+  },
+  {
+    "question": "几个知识库一起搜，结果怎么合并排序才不偏向某一家？",
+    "expected_slug": "federated-search-rrf.md",
+    "keywords": [
+      "RRF",
+      "并行搜索",
+      "融合"
+    ]
+  },
+  {
+    "question": "电脑开机先要恢复密钥、输对了还蓝屏，是什么软件在搞鬼？",
+    "expected_slug": "pgp-bluescreen-fix.md",
+    "keywords": [
+      "PGP",
+      "BitLocker",
+      "UpperFilters"
+    ]
+  },
+  {
+    "question": "Playwright 装浏览器一直卡在 0% 超时，你是怎么装上的？",
+    "expected_slug": "playwright-cdn-timeout.md",
+    "keywords": [
+      "ETIMEDOUT",
+      "HTTPS_PROXY",
+      "代理"
+    ]
+  },
+  {
+    "question": "AI 助手要是长期没人用，里面的敏感数据怎么兜底处理？",
+    "expected_slug": "privacy-guardian.md",
+    "keywords": [
+      "30 天",
+      "失联",
+      "清理"
+    ]
+  },
+  {
+    "question": "SQL 注入从最简单的万能密码到盲注，大概分哪几种打法？",
+    "expected_slug": "sql-injection-notes.md",
+    "keywords": [
+      "联合查询",
+      "布尔盲注",
+      "时间盲注"
+    ]
+  },
+  {
+    "question": "微信接 AI 那个 24 小时过期到底是怎么回事？凭证会不会真过期？",
+    "expected_slug": "wechat-ilink.md",
+    "keywords": [
+      "iLink",
+      "会话上下文",
+      "凭证"
+    ]
+  },
+  {
+    "question": "装软件之前花五分钟做个保险，你具体是怎么开和验证的？",
+    "expected_slug": "windows-restore-point.md",
+    "keywords": [
+      "系统保护",
+      "还原点",
+      "恢复"
+    ]
+  },
+  {
+    "question": "第一次给大开源项目提 PR，从选项目到被合并都经历了什么？",
+    "expected_slug": "open-connector-pr.md",
+    "keywords": [
+      "本地验证",
+      "规范",
+      "合并"
+    ]
+  },
+  {
+    "question": "红烧肉怎么做才不柴？火候和调料顺序说一下",
+    "expected_slug": null,
+    "keywords": []
+  },
+  {
+    "question": "明天下午三点广州会下雨吗？要不要带伞",
+    "expected_slug": null,
+    "keywords": []
+  },
+  {
+    "question": "帮我把这段英文翻译成法语并润色一下",
+    "expected_slug": null,
+    "keywords": []
+  },
+  {
+    "question": "最近哪只股票值得买？给我三个推荐代码",
+    "expected_slug": null,
+    "keywords": []
+  },
+  {
+    "question": "王者荣耀新赛季哪个英雄最强？出装怎么配",
+    "expected_slug": null,
+    "keywords": []
+  }
+]
