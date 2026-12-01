@@ -47,7 +47,7 @@ fastembed 0.4.2 中 bge-small-zh-v1.5 的官方下载源已失效（GCS 对象 A
 
 重启恢复（已配置，宿主机重启后自动恢复，无需人工介入）：
 - Docker 服务开机自启；容器 `restart: unless-stopped`，向量库在命名 volume 中，语料只读挂载，重启不丢数据
-- cloudflared 以 systemd user 服务运行（`~/.config/systemd/user/cloudflared.service`，已 enable 且开启 linger），开机自动拉起隧道；不要再手动 nohup 起第二个实例
+- cloudflared 以 systemd user 服务运行（`systemd user 服务（路径不公开）`，已 enable 且开启 linger），开机自动拉起隧道；不要再手动 nohup 起第二个实例
 
 日常维护：
 - 健康检查：`curl https://<后端域名>/health`
