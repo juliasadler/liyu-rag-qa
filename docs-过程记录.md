@@ -31,3 +31,5 @@
 - 回滚：docker compose down 停服务；Tunnel 配置带时间戳备份（文件名不公开）；网关 key 配置带时间戳备份（文件名不公开）。
 
 - 持久化（2026-12-01 02:37）：容器 restart=unless-stopped + docker 开机自启，向量库在 volume、语料只读挂载，重启后自动恢复；cloudflared 原为手工 nohup（重启不自起），已补 systemd user 服务（路径不公开），enable + linger=yes），下次开机自动拉起隧道。当前运行中的 cloudflared 未动，公网 health 与网关回归验证正常。
+
+- 可用算力权益（2026-12-05 转述）：Google AI Pro 含每月 $10 Google Cloud credits 与 Colab 200 计算单元/月（不用过期），可用于模型实验/RAG 测试/批量转写；经「Gemini Pro 使用与 CLI 测试」旁聊中转安排，只用订阅内含额度，账号登录类操作先经用户确认。
